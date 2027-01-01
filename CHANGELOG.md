@@ -12,6 +12,11 @@ Versions before 0.1.7 are not listed, except for the first one. They only change
 
 ## [Unreleased]
 
+### Changed
+
+- explain in the README how to add space between a video and its caption
+- start the README with an example, and with measurements of how much the plugin saves
+
 ## [1.0.1] - 2027-01-01
 
 ### Changed

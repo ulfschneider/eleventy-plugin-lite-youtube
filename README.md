@@ -1,16 +1,28 @@
 # eleventy-plugin-lite-youtube
 
-An [Eleventy](https://www.11ty.dev) plugin to embed YouTube videos without slowing down your pages. Put the URL of a video on a line of its own, and the plugin shows a preview image with a play button. The YouTube player is loaded only when a visitor clicks on it.
+An [Eleventy](https://www.11ty.dev) plugin that shows YouTube videos as a preview image and loads the player only after a click. A test page with a single video and hardly any other content loads 9 KB instead of 1.3 MB, and is complete after 0.4 instead of 4.5 seconds on a 4G connection. See [how much it saves](#how-much-it-saves).
 
-A usual YouTube embed loads [more than 1 MB](https://www.zachleat.com/web/youtube-embeds/) for every video, even if nobody plays it. With this plugin, it is a preview image for every video, and about 2 KB of CSS and JavaScript for the page.
+## Basic usage
 
-The plugin has no dependencies. The idea and the name of the `<lite-youtube>` element come from [Paul Irish´s lite-youtube-embed](https://github.com/paulirish/lite-youtube-embed), a web component that was used until version 0.1.9. Now `<lite-youtube>` is [a plain element](#why-lite-youtube-is-not-a-web-component).
+The URL of a video in your Markdown becomes a preview image with a play button. Put the URL on a line of its own, **with an empty line before and after it**:
 
-See the [changelog](https://github.com/ulfschneider/eleventy-plugin-lite-youtube/blob/main/CHANGELOG.md) for what is new in each version.
+```markdown
+A talk about the web that is worth your time:
+
+https://www.youtube.com/watch?v=UjtcCTH4K10
+
+And the text continues.
+```
+
+Without the empty lines, the URL is part of the text around it, and stays as it is.
+
+See the result in the [blog post about the plugin](https://ulfschneider.io/2023-12-18-eleventy-plugin-lite-youtube/).
 
 ## How much it saves
 
-The same page with the `<iframe>` from YouTube, and with the plugin:
+The usual `<iframe>` from YouTube loads the complete player for every visitor, even if nobody plays the video. The plugin replaces it with the preview image and a small script, and the player follows only when somebody clicks.
+
+The same page, measured with the `<iframe>` from YouTube and with the plugin:
 
 | | YouTube `<iframe>` | With the plugin |
 | --- | --- | --- |
@@ -23,9 +35,9 @@ The same page with the `<iframe>` from YouTube, and with the plugin:
 
 That is 97 to 99 % less data, and the page is complete about ten times faster.
 
-Measured in January 2027 with Chrome 159, an empty cache, and a simulated 4G connection (8.1 Mbit/s, 165 ms latency). The values are the median of five runs. The page has almost no other content, therefore the numbers show the cost of the videos. Your numbers depend on the videos, the connection, and the rest of the page.
+The values are the median of five runs in January 2027, with Chrome 159, an empty cache, and a simulated 4G connection (8.1 Mbit/s, 165 ms latency). The page has hardly any other content, so the numbers show the cost of the videos alone. On a real page, text and images are added in both cases.
 
-The player is not smaller, it is only loaded later. A visitor who plays a video still loads it, but only for that video.
+The player itself does not get smaller. Visitors who play a video still load it, but everybody else does not.
 
 ## Install
 
@@ -34,8 +46,6 @@ npm install eleventy-plugin-lite-youtube
 ```
 
 The plugin requires Node.js 20 or later.
-
-## Use
 
 Add the plugin to your Eleventy configuration file:
 
@@ -57,16 +67,6 @@ module.exports = function (eleventyConfig) {
 }
 ```
 
-Then write the URL of a video in your Markdown, with a blank line before and after it:
-
-```markdown
-This is my favorite video:
-
-https://www.youtube.com/watch?v=E4ATpi6XPcg
-
-And the text continues.
-```
-
 ## What is replaced
 
 The plugin looks for videos in the finished HTML pages. Therefore it works with every template language. It replaces:
@@ -79,7 +79,7 @@ For example, a video with a caption:
 
 ```html
 <figure>
-https://youtu.be/E4ATpi6XPcg
+https://youtu.be/UjtcCTH4K10
 <figcaption>The caption of the video</figcaption>
 </figure>
 ```
@@ -97,12 +97,12 @@ If a URL is not replaced, write it as `<https://youtu.be/…>`. Some Markdown se
 
 ## Start time and player settings
 
-A start time in the URL is kept, like `https://youtu.be/E4ATpi6XPcg?t=90s`.
+A start time in the URL is kept, like `https://youtu.be/UjtcCTH4K10?t=90s`.
 
 For other settings, use the URL for embedding with the [parameters of the YouTube player](https://developers.google.com/youtube/player_parameters), for example to show subtitles:
 
 ```markdown
-https://www.youtube.com/embed/E4ATpi6XPcg?cc_load_policy=1
+https://www.youtube.com/embed/UjtcCTH4K10?cc_load_policy=1
 ```
 
 ## Options
@@ -136,14 +136,22 @@ lite-youtube {
 
 If you use Tailwind CSS or cascade layers, write this rule outside of `@layer`. Otherwise the styles of the plugin win.
 
+The plugin does not set the space between a video and its caption. If your website has no style for it, the caption is directly below the video. To add space:
+
+```css
+figcaption {
+  margin-top: 0.5rem;
+}
+```
+
 For a video in portrait format, like a Short, set `aspect-ratio: 9/16`.
 
 The HTML of a video is:
 
 ```html
-<lite-youtube videoid="E4ATpi6XPcg">
-  <a href="https://www.youtube.com/watch?v=E4ATpi6XPcg" data-player="…" aria-label="Play">
-    <img src="https://i.ytimg.com/vi/E4ATpi6XPcg/hqdefault.jpg" alt="" …>
+<lite-youtube videoid="UjtcCTH4K10">
+  <a href="https://www.youtube.com/watch?v=UjtcCTH4K10" data-player="…" aria-label="Play">
+    <img src="https://i.ytimg.com/vi/UjtcCTH4K10/hqdefault.jpg" alt="" …>
   </a>
 </lite-youtube>
 ```
@@ -178,3 +186,9 @@ Names with a hyphen are reserved for custom elements, and can be used without re
 
 2. If you have CSS for `.lty-playbtn` or `.lyt-activated`, change it. These classes do not exist any more. The play button is `lite-youtube > a::after`.
 3. Check paragraphs that have a YouTube URL followed by other text. They are not replaced any more. Put the URL in its own paragraph.
+
+## Background
+
+The plugin has no dependencies. The idea and the name of the `<lite-youtube>` element come from [Paul Irish´s lite-youtube-embed](https://github.com/paulirish/lite-youtube-embed), a web component that was used until version 0.1.9. Now `<lite-youtube>` is [a plain element](#why-lite-youtube-is-not-a-web-component).
+
+The [changelog](https://github.com/ulfschneider/eleventy-plugin-lite-youtube/blob/main/CHANGELOG.md) lists what is new in each version.
