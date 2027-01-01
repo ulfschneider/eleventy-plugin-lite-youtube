@@ -12,6 +12,8 @@ Versions before 0.1.7 are not listed, except for the first one. They only change
 
 ## [Unreleased]
 
+## [1.0.2] - 2027-01-01
+
 ### Changed
 
 - explain in the README how to add space between a video and its caption
@@ -86,7 +88,8 @@ Versions before 0.1.7 are not listed, except for the first one. They only change
 
 - replace YouTube URLs and iframes with the `<lite-youtube>` web component
 
-[unreleased]: https://github.com/ulfschneider/eleventy-plugin-lite-youtube/compare/v1.0.1...HEAD
+[unreleased]: https://github.com/ulfschneider/eleventy-plugin-lite-youtube/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/ulfschneider/eleventy-plugin-lite-youtube/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/ulfschneider/eleventy-plugin-lite-youtube/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/ulfschneider/eleventy-plugin-lite-youtube/compare/d23a1cd...v1.0.0
 [0.1.9]: https://github.com/ulfschneider/eleventy-plugin-lite-youtube/compare/513baad...d23a1cd
