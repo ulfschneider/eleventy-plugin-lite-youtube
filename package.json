@@ -1,6 +1,6 @@
 {
   "name": "eleventy-plugin-lite-youtube",
-  "version": "0.1.9",
+  "version": "1.0.0",
   "description": "An Eleventy plugin to embed YouTube videos that load only when a visitor clicks on them",
   "main": "eleventy.js",
   "scripts": {
