@@ -12,6 +12,8 @@ Versions before 0.1.7 are not listed, except for the first one. They only change
 
 ## [Unreleased]
 
+## [1.0.1] - 2027-01-01
+
 ### Changed
 
 - explain in the README how to style the videos when you use Tailwind CSS or cascade layers
@@ -79,7 +81,8 @@ Versions before 0.1.7 are not listed, except for the first one. They only change
 
 - replace YouTube URLs and iframes with the `<lite-youtube>` web component
 
-[unreleased]: https://github.com/ulfschneider/eleventy-plugin-lite-youtube/compare/v1.0.0...HEAD
+[unreleased]: https://github.com/ulfschneider/eleventy-plugin-lite-youtube/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/ulfschneider/eleventy-plugin-lite-youtube/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/ulfschneider/eleventy-plugin-lite-youtube/compare/d23a1cd...v1.0.0
 [0.1.9]: https://github.com/ulfschneider/eleventy-plugin-lite-youtube/compare/513baad...d23a1cd
 [0.1.8]: https://github.com/ulfschneider/eleventy-plugin-lite-youtube/compare/ed0c2c1...513baad
