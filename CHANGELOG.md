@@ -12,6 +12,14 @@ Versions before 0.1.7 are not listed, except for the first one. They only change
 
 ## [Unreleased]
 
+### Changed
+
+- explain in the README how to style the videos when you use Tailwind CSS or cascade layers
+
+### Fixed
+
+- fill the whole video with the preview image, also when the CSS of the website limits the height of images
+
 ## [1.0.0] - 2027-01-01
 
 ### Added

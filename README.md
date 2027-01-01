@@ -134,6 +134,8 @@ lite-youtube {
 }
 ```
 
+If you use Tailwind CSS or cascade layers, write this rule outside of `@layer`. Otherwise the styles of the plugin win.
+
 For a video in portrait format, like a Short, set `aspect-ratio: 9/16`.
 
 The HTML of a video is:

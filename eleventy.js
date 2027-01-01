@@ -35,7 +35,7 @@ const GENERIC_TITLE = "YouTube video player";
 // Everything inside has more, to not get the styles for images and links.
 const CSS = `
 :where(lite-youtube){display:block;position:relative;width:100%;max-width:720px;aspect-ratio:16/9;overflow:hidden;background:#000}
-lite-youtube[videoid]>a,lite-youtube[videoid]>a>img,lite-youtube[videoid]>iframe{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;padding:0;border:0}
+lite-youtube[videoid]>a,lite-youtube[videoid]>a>img,lite-youtube[videoid]>iframe{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0}
 lite-youtube[videoid]>a>img{object-fit:cover}
 lite-youtube[videoid]>a::after{content:"";position:absolute;inset:0;margin:auto;width:68px;height:48px;background:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 68 48"><rect width="68" height="48" rx="12" fill="red"/><path d="M45 24 27 14v20" fill="white"/></svg>');filter:grayscale(1);transition:filter .1s}
 lite-youtube[videoid]>a:hover::after,lite-youtube[videoid]>a:focus-visible::after{filter:none}
