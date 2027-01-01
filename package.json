@@ -1,27 +1,40 @@
 {
   "name": "eleventy-plugin-lite-youtube",
   "version": "0.1.9",
-  "description": "Easy embedding of YouTube videos with minimal size into your 11ty content",
+  "description": "An Eleventy plugin to embed YouTube videos that load only when a visitor clicks on them",
   "main": "eleventy.js",
+  "scripts": {
+    "test": "node --test test/plugin.test.mjs release/release.test.mjs",
+    "release": "node release/release.mjs",
+    "preview": "eleventy --config=test/preview/config.mjs --serve"
+  },
   "repository": {
     "type": "git",
-    "url": "https://github.com/ulfschneider/eleventy-plugin-lite-youtube"
+    "url": "git+https://github.com/ulfschneider/eleventy-plugin-lite-youtube.git"
   },
   "keywords": [
     "eleventy",
-    "eleventy-utility"
+    "eleventy-plugin",
+    "eleventy-utility",
+    "11ty",
+    "youtube",
+    "video",
+    "embed",
+    "performance"
   ],
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
   "author": {
     "name": "Ulf Schneider",
     "url": "https://ulfschneider.io"
   },
   "license": "MIT",
-  "dependencies": {
-    "clean-css": "^5.3.3",
-    "lite-youtube-embed": "0.3.0",
-    "terser": "^5.26.0"
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "eleventy.js",
+    "CHANGELOG.md"
+  ],
+  "devDependencies": {
+    "@11ty/eleventy": "^3.2.0"
   }
 }
