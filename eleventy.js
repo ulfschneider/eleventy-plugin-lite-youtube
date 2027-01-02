@@ -1,5 +1,8 @@
+const PREFIX = "[eleventy-plugin-lite-youtube]";
+
 const DEFAULT_SETTINGS = {
   playLabel: "Play",
+  verbose: false,
 };
 
 const VIDEO_ID = /^[\w-]{11}$/;
@@ -197,7 +200,7 @@ function addAssets(html) {
   return added ? result : `${html}\n${ASSETS}`;
 }
 
-function replaceVideos(html, { playLabel }) {
+function replaceVideos(html, { playLabel, onVideo }) {
   let found = false;
   const result = html.replace(VIDEOS, (match, ...args) => {
     const groups = args.at(-1);
@@ -221,9 +224,60 @@ function replaceVideos(html, { playLabel }) {
       return match;
     }
     found = true;
+    onVideo(video);
     return (groups.before ?? "") + renderVideo(video, title, playLabel);
   });
   return found ? addAssets(result) : html;
+}
+
+/**
+ * @param {Object} eleventyConfig The configuration of Eleventy
+ * @param {Object} settings
+ * @param {Boolean} settings.verbose When true, details are shown
+ */
+function createLog(eleventyConfig, { verbose }) {
+  // the videos of a build, by file and id, because a page
+  // can be rendered again for a feed
+  const videos = new Set();
+
+  // without colors if the output is not a terminal, or if NO_COLOR is set
+  const force = process.env.FORCE_COLOR;
+  const hasColors = force
+    ? !["0", "false"].includes(force)
+    : process.stdout.hasColors?.();
+  const print = (message) =>
+    console.log(
+      hasColors ? `\x1b[1m${PREFIX}\x1b[22m` : PREFIX,
+      message,
+    );
+  const detail = (message) => {
+    if (verbose) {
+      print(message);
+    }
+  };
+
+  return {
+    detail,
+
+    start() {
+      videos.clear();
+    },
+
+    add({ id }, inputPath) {
+      videos.add(`${inputPath} ${id}`);
+      detail(`https://www.youtube.com/watch?v=${id} is replaced in ${inputPath}`);
+    },
+
+    summarize() {
+      // false with the option --quiet
+      const isVerbose = eleventyConfig.logger?.isVerbose ?? true;
+      if (videos.size > 0 && isVerbose) {
+        const text = `${videos.size} ${videos.size === 1 ? "video" : "videos"} replaced`;
+        // green for what is done, like Eleventy
+        print(hasColors ? `\x1b[32m${text}\x1b[39m` : text);
+      }
+    },
+  };
 }
 
 /**
@@ -234,16 +288,27 @@ function replaceVideos(html, { playLabel }) {
  * @param {Object} options The settings of the plugin, optional
  * @param {String} options.playLabel The label of a video for screen readers,
  *   followed by the title of the video if there is one. Default is "Play".
+ * @param {Boolean} options.verbose When true, logging is detailed. Default is false.
  */
 module.exports = function LiteYoutubePlugin(eleventyConfig, options) {
   const settings = { ...DEFAULT_SETTINGS, ...options };
+  const log = createLog(eleventyConfig, settings);
+  if (settings.verbose) {
+    log.detail(`Settings ${JSON.stringify(settings, null, "  ")}`);
+  }
+
+  eleventyConfig.on("eleventy.before", () => log.start());
+  eleventyConfig.on("eleventy.after", () => log.summarize());
 
   eleventyConfig.addTransform("lite-video", function (content) {
     // feeds and other files must not get the style and script, and can´t show a player
-    const { outputPath } = this.page ?? this;
+    const { outputPath, inputPath } = this.page ?? this;
     if (typeof content !== "string" || !/\.html?$/i.test(outputPath || "")) {
       return content;
     }
-    return replaceVideos(content, settings);
+    return replaceVideos(content, {
+      playLabel: settings.playLabel,
+      onVideo: (video) => log.add(video, inputPath),
+    });
   });
 };

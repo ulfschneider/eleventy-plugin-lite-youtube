@@ -5,6 +5,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { stripVTControlCharacters } from "node:util";
 import vm from "node:vm";
 import { Eleventy } from "@11ty/eleventy";
 import plugin from "../eleventy.js";
@@ -14,7 +15,7 @@ const OTHER_ID = "a-_b--C_d1-";
 
 function transform(content, { outputPath = "_site/index.html", ...options } = {}) {
   let run;
-  plugin({ addTransform: (_, callback) => (run = callback) }, options);
+  plugin({ on() {}, addTransform: (_, callback) => (run = callback) }, options);
   return run.call({ page: { outputPath } }, content);
 }
 // the page without the style and script
@@ -261,6 +262,47 @@ test("loads from any folder, with require and import", () => {
     });
     assert.equal(output.trim(), "function");
   }
+});
+
+test("summarizes a build", (t) => {
+  const PREFIX = "[eleventy-plugin-lite-youtube]";
+  const messages = [];
+  t.mock.method(console, "log", (...texts) =>
+    messages.push(stripVTControlCharacters(texts.join(" "))),
+  );
+  const setup = (options, config) => {
+    const handlers = {};
+    let run;
+    plugin(
+      {
+        on: (name, handler) => (handlers[name] = handler),
+        addTransform: (_, callback) => (run = callback),
+        ...config,
+      },
+      options,
+    );
+    return (...pages) => {
+      messages.length = 0;
+      handlers["eleventy.before"]();
+      for (const [inputPath, id] of pages) {
+        const page = { inputPath, outputPath: "_site/index.html" };
+        run.call({ page }, id ? `<p>https://youtu.be/${id}</p>` : "<p>x</p>");
+      }
+      handlers["eleventy.after"]();
+      return messages.join("\n");
+    };
+  };
+
+  const build = setup();
+  assert.equal(build(["a.md"]), "");
+  // the page is rendered again for a feed
+  assert.equal(build(["a.md", ID], ["a.md", ID]), `${PREFIX} 1 video replaced`);
+  assert.equal(build(["a.md", ID], ["b.md", ID]), `${PREFIX} 2 videos replaced`);
+  assert.equal(setup({}, { logger: { isVerbose: false } })(["a.md", ID]), "");
+  assert.equal(
+    setup({ verbose: true })(["a.md", ID]),
+    `${PREFIX} https://www.youtube.com/watch?v=${ID} is replaced in a.md\n${PREFIX} 1 video replaced`,
+  );
 });
 
 test("has no dependencies", () => {

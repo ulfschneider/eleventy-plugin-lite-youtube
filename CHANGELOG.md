@@ -12,6 +12,10 @@ Versions before 0.1.7 are not listed, except for the first one. They only change
 
 ## [Unreleased]
 
+### Added
+
+- show how many videos are replaced at the end of a build, and every video with its page with the option `verbose`
+
 ### Changed
 
 - mention eleventy-plugin-lite-video in the README, for videos from other platforms

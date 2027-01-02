@@ -113,11 +113,15 @@ The options are optional. These are the default values:
 
 ```js
 eleventyConfig.addPlugin(liteYoutube, {
-  playLabel: 'Play'
+  playLabel: 'Play',
+  verbose: false
 })
 ```
 
 - `playLabel`: The label of a video for screen readers. Set it to the language of your website. Default is `Play`.
+- `verbose`: A value of `true` will show every video with its page when the website is built. Default is `false`.
+
+At the end of every build, you see how many videos are replaced. A video that is several times on the same page counts once. With the option `--quiet` of Eleventy, nothing is shown.
 
 ## Accessibility
 
