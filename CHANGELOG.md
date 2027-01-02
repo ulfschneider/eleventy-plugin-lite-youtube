@@ -12,6 +12,8 @@ Versions before 0.1.7 are not listed, except for the first one. They only change
 
 ## [Unreleased]
 
+## [1.1.0] - 2027-01-02
+
 ### Added
 
 - show how many videos are replaced at the end of a build, and every video with its page with the option `verbose`
@@ -96,7 +98,8 @@ Versions before 0.1.7 are not listed, except for the first one. They only change
 
 - replace YouTube URLs and iframes with the `<lite-youtube>` web component
 
-[unreleased]: https://github.com/ulfschneider/eleventy-plugin-lite-youtube/compare/v1.0.2...HEAD
+[unreleased]: https://github.com/ulfschneider/eleventy-plugin-lite-youtube/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/ulfschneider/eleventy-plugin-lite-youtube/compare/v1.0.2...v1.1.0
 [1.0.2]: https://github.com/ulfschneider/eleventy-plugin-lite-youtube/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/ulfschneider/eleventy-plugin-lite-youtube/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/ulfschneider/eleventy-plugin-lite-youtube/compare/d23a1cd...v1.0.0
