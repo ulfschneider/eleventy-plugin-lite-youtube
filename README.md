@@ -2,6 +2,8 @@
 
 An [Eleventy](https://www.11ty.dev) plugin that shows YouTube videos as a preview image and loads the player only after a click. A test page with a single video and hardly any other content loads 9 KB instead of 1.3 MB, and is complete after 0.4 instead of 4.5 seconds on a 4G connection. See [how much it saves](#how-much-it-saves).
 
+For videos from Vimeo, Dailymotion and TED as well, there is [eleventy-plugin-lite-video](https://github.com/ulfschneider/eleventy-plugin-lite-video). This plugin is the smaller choice if all your videos are on YouTube: it has no dependencies, and needs no network when your website is built.
+
 ## Basic usage
 
 The URL of a video in your Markdown becomes a preview image with a play button. Put the URL on a line of its own, **with an empty line before and after it**:

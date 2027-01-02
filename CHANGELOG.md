@@ -12,6 +12,10 @@ Versions before 0.1.7 are not listed, except for the first one. They only change
 
 ## [Unreleased]
 
+### Changed
+
+- mention eleventy-plugin-lite-video in the README, for videos from other platforms
+
 ## [1.0.2] - 2027-01-01
 
 ### Changed
